@@ -58,24 +58,52 @@ export function resolveCommand(noun: string, verb: string, args: string[]): { no
 
     // Special handling for 'log' alias: task log <slug> <message> → log append --task <slug> <message>
     if (verb === 'log' && noun === 'task') {
-      if (args.length >= 2) {
-        // Two or more positionals: first is task slug, rest is message
-        const taskSlug = args[0]
-        const message = args.slice(1).join(' ')
-        return { noun: 'log', verb: 'append', args: ['--task', taskSlug, message] }
-      } else if (args.length === 1) {
-        // Single positional: if it contains spaces, it's a message; otherwise it's a task slug
-        const onlyArg = args[0]
-        if (onlyArg.includes(' ')) {
-          // Multi-word single positional: treat as message (pass through as-is)
-          return { noun: 'log', verb: 'append', args: [onlyArg] }
+      /* Separate positionals from flags. Flags were previously misinterpreted as task
+         slugs, causing confusing "Option 'task' needs value: task" errors. Also convert
+         --msg/--note/--message flags to positional text (agents try these instead of
+         passing text positionally; log append has no such flags). */
+      const textFlagNames = new Set(['msg', 'note', 'message'])
+      const positionals: string[] = []
+      const flags: string[] = []
+      let hasExtractedText = false
+      for (let i = 0; i < args.length; i++) {
+        if (args[i].startsWith('--')) {
+          const flagName = args[i].slice(2)
+          if (textFlagNames.has(flagName) && i + 1 < args.length) {
+            // Convert --msg/--note/--message value to positional text
+            positionals.push(args[i + 1])
+            hasExtractedText = true
+            i++ // skip the value
+          } else {
+            flags.push(args[i])
+            // Keep flag value with the flag if next arg isn't a flag
+            if (i + 1 < args.length && !args[i + 1].startsWith('--')) {
+              flags.push(args[i + 1])
+              i++
+            }
+          }
         } else {
-          // Single token: treat as task slug, no message (will prompt or use default)
-          return { noun: 'log', verb: 'append', args: ['--task', onlyArg] }
+          positionals.push(args[i])
         }
       }
-      // No args: pass through to log append (will prompt for message)
-      return { noun: 'log', verb: 'append', args: [] }
+
+      if (positionals.length >= 2) {
+        // Two or more positionals: first is task slug, rest is message
+        const taskSlug = positionals[0]
+        const message = positionals.slice(1).join(' ')
+        return { noun: 'log', verb: 'append', args: ['--task', taskSlug, message, ...flags] }
+      } else if (positionals.length === 1) {
+        const onlyArg = positionals[0]
+        // Extracted text from --msg/--note/--message is always a message, not a slug
+        if (hasExtractedText || onlyArg.includes(' ')) {
+          return { noun: 'log', verb: 'append', args: [onlyArg, ...flags] }
+        } else {
+          // Single token: treat as task slug, no message (will prompt or use default)
+          return { noun: 'log', verb: 'append', args: ['--task', onlyArg, ...flags] }
+        }
+      }
+      // No positionals: pass through flags (e.g. --help) or empty
+      return { noun: 'log', verb: 'append', args: flags }
     }
 
     const transformedArgs = alias.joinTrailingAsLog ? joinTrailingPositionalsAsLog(args) : args
@@ -210,8 +238,9 @@ export function resolvePositionalFlagMisuse(args: string[], positionalArgNames: 
   return result
 }
 
-/** Nouns that agents commonly try via `aip help <noun>` (e.g. `help task` → `task --help`). */
-const knownNouns = ['agent', 'help', 'hook', 'log', 'project', 'skill', 'task', 'util'] as const
+/** Nouns that agents commonly try via `aip help <noun>` (e.g. `help task` → `task --help`).
+ *  Excludes `skill` because `aip help skill` is a valid help subcommand (shows the skill overview). */
+const knownNouns = ['agent', 'help', 'hook', 'log', 'project', 'task', 'util'] as const
 
 /** Transform raw CLI args through all alias layers: command aliases → key=value → arg aliases.
  *  Accepts the full `[noun, verb, ...rest]` array and returns the rewritten version. */

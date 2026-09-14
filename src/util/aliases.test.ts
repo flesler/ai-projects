@@ -15,6 +15,12 @@ describe(toModule(__filename), () => {
       { desc: 'task log "multi word msg" → log append --log (single positional w/ spaces)', input: ['task', 'log', ['No session logs in last 24h.']], expected: { noun: 'log', verb: 'append', args: ['No session logs in last 24h.'] } },
       { desc: 'task log <slug> → log append --task <slug> (single token)', input: ['task', 'log', ['daily-ai-digest']], expected: { noun: 'log', verb: 'append', args: ['--task', 'daily-ai-digest'] } },
       { desc: 'task log (no args) → log append (prompt)', input: ['task', 'log', []], expected: { noun: 'log', verb: 'append', args: [] } },
+      // Flag handling: flags should not be misinterpreted as task slugs
+      { desc: 'task log --help → log append --help (pass through)', input: ['task', 'log', ['--help']], expected: { noun: 'log', verb: 'append', args: ['--help'] } },
+      { desc: 'task log --msg "text" → log append "text" (extract text)', input: ['task', 'log', ['--msg', 'No session logs found.']], expected: { noun: 'log', verb: 'append', args: ['No session logs found.'] } },
+      { desc: 'task log --note "text" → log append "text" (extract text)', input: ['task', 'log', ['--note', 'Updated memory file.']], expected: { noun: 'log', verb: 'append', args: ['Updated memory file.'] } },
+      { desc: 'task log "msg" --project x → log append "msg" --project x', input: ['task', 'log', ['No session logs.', '--project', 'improve-pi']], expected: { noun: 'log', verb: 'append', args: ['No session logs.', '--project', 'improve-pi'] } },
+      { desc: 'task log <slug> <msg> --project x → log append --task <slug> <msg> --project x', input: ['task', 'log', ['daily-ai-digest', 'Generated digest', '--project', 'twitter-digest']], expected: { noun: 'log', verb: 'append', args: ['--task', 'daily-ai-digest', 'Generated digest', '--project', 'twitter-digest'] } },
       { desc: 'task show → task ingest', input: ['task', 'show', ['my-task']], expected: { noun: 'task', verb: 'ingest', args: ['my-task'] } },
       { desc: 'task status → task current (GET)', input: ['task', 'status', []], expected: { noun: 'task', verb: 'current', args: [] } },
       { desc: 'task status done → task update --status done (SET)', input: ['task', 'status', ['done']], expected: { noun: 'task', verb: 'update', args: ['--status', 'done'] } },
@@ -151,6 +157,8 @@ describe(toModule(__filename), () => {
       // Valid help subcommands pass through unchanged
       { desc: 'help quickstart passes through', input: ['help', 'quickstart'], expected: ['help', 'quickstart'] },
       { desc: 'help api passes through', input: ['help', 'api'], expected: ['help', 'api'] },
+      { desc: 'help skill passes through (valid help subcommand)', input: ['help', 'skill'], expected: ['help', 'skill'] },
+      { desc: 'help usage passes through', input: ['help', 'usage'], expected: ['help', 'usage'] },
       // Passthrough: non-aliased commands unchanged
       { desc: 'task update --status done passes through', input: ['task', 'update', '--status', 'done'], expected: ['task', 'update', '--status', 'done'] },
       { desc: 'agent list passes through', input: ['agent', 'list'], expected: ['agent', 'list'] },
