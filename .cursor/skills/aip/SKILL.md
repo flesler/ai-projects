@@ -71,14 +71,14 @@ Add command = add file. No manual registration.
 |------|------|
 | `src/util/defineCommand.ts` | defineCommand, CommandDef, zod-opts integration |
 | `src/util/config.ts` | dirs (PROJECTS, TASKS, AGENTS, SKILLS, HOOKS), files (README, LOG, SKILL), hookTypes, languages, targets |
-| `src/util/env.ts` | TEAM_HOME, ROOT, NODE_ENV (env/config) |
+| `src/util/env.ts` | AIP_HOME, ERROR_LOG, ACTIVITY_LOG — see README § AIP_HOME |
 | `src/util/context.ts` | getProjectFromPwd, getTaskFromPwd, getCurrentContext, getTargetDir |
 | `src/util/projects.ts` | getProjectDir, getTaskDir, createTask, updateTask, ingestTask, etc. |
 | `src/util/hooks.ts` | runHooks, runHooksForContext — project/task hooks |
 
 ## env.ts / config.ts Conventions
 
-- `env` from env.ts = ROOT, TEAM_HOME, NODE_ENV (env/config)
+- `env` from env.ts = AIP_HOME, ERROR_LOG, ACTIVITY_LOG (runtime)
 - `config` from config.ts = dirs, files, hookTypes (static)
 - Paths: `TEAM_HOME/projects/<project>/tasks/<task>/` (use config.dirs to build, never literals)
 

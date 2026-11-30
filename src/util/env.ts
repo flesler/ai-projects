@@ -53,6 +53,7 @@ if (!envHome) {
 const env = {
   AIP_HOME: envHome,
   ERROR_LOG: process.env.AIP_ERROR_LOG,
+  ACTIVITY_LOG: boolean('AIP_ACTIVITY_LOG', false),
 } as const
 
 export default env

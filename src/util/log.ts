@@ -2,6 +2,7 @@
 
 import config from './config.js'
 import ctx from './context.js'
+import env from './env.js'
 import util from './index.js'
 
 const log = {
@@ -22,6 +23,9 @@ const log = {
    * Action types: created, updated, log
    */
   async append(directory: string, entityType: string, slug: string, action: string, text: string): Promise<void> {
+    if (!env.ACTIVITY_LOG) {
+      return
+    }
     const logPath = util.join(directory, config.files.LOG)
     const entry = this.formatEntry(entityType, slug, action, text)
     await util.append(logPath, entry)
@@ -29,6 +33,9 @@ const log = {
 
   /** Read log history from log.tsv */
   async read(directory: string): Promise<string> {
+    if (!env.ACTIVITY_LOG) {
+      return ''
+    }
     const logPath = util.join(directory, config.files.LOG)
     const exists = await util.fileExists(logPath)
     if (!exists) {

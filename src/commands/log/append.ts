@@ -3,6 +3,7 @@ import config from '../../util/config.js'
 import ctx from '../../util/context.js'
 import defineCommand from '../../util/defineCommand.js'
 import util from '../../util/index.js'
+import env from '../../util/env.js'
 import log from '../../util/log.js'
 
 export default defineCommand({
@@ -15,6 +16,9 @@ export default defineCommand({
     text: z.string().describe('Text to append'),
   }),
   handler: async ({ project, task, text }) => {
+    if (!env.ACTIVITY_LOG) {
+      return
+    }
     const context = ctx.getCurrentContext()
 
     // Determine project

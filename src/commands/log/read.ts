@@ -3,6 +3,7 @@ import config from '../../util/config.js'
 import ctx from '../../util/context.js'
 import defineCommand from '../../util/defineCommand.js'
 import util from '../../util/index.js'
+import env from '../../util/env.js'
 import logUtil from '../../util/log.js'
 
 export default defineCommand({
@@ -13,6 +14,9 @@ export default defineCommand({
   }),
   args: z.object({}),
   handler: async ({ project, task }) => {
+    if (!env.ACTIVITY_LOG) {
+      return
+    }
     const context = ctx.getCurrentContext()
 
     // Determine project

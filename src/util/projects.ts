@@ -124,7 +124,9 @@ const projects = {
     )
 
     await writeFrontmatter(util.join(projectDir, config.files.README), frontmatter, body)
-    await util.write(util.join(projectDir, config.files.LOG), '')
+    if (env.ACTIVITY_LOG) {
+      await util.write(util.join(projectDir, config.files.LOG), '')
+    }
 
     return projectDir
   },
@@ -144,7 +146,9 @@ const projects = {
     )
 
     await writeFrontmatter(util.join(taskDir, config.files.README), frontmatter, body)
-    await util.write(util.join(taskDir, config.files.LOG), '')
+    if (env.ACTIVITY_LOG) {
+      await util.write(util.join(taskDir, config.files.LOG), '')
+    }
 
     return taskDir
   },
@@ -226,7 +230,7 @@ const projects = {
     const paths = [
       util.join(projectDir, config.files.README),
       util.join(taskDir, config.files.README),
-      util.join(taskDir, config.files.LOG),
+      ...(env.ACTIVITY_LOG ? [util.join(taskDir, config.files.LOG)] : []),
     ]
 
     await util.logFiles(...paths)
@@ -239,7 +243,7 @@ const projects = {
 
     const paths = [
       util.join(projectDir, config.files.README),
-      util.join(projectDir, config.files.LOG),
+      ...(env.ACTIVITY_LOG ? [util.join(projectDir, config.files.LOG)] : []),
       ...tasks.map(task => util.join(this.getTaskDir(projectSlug, task), config.files.README)),
     ]
 
