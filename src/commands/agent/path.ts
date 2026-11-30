@@ -10,7 +10,7 @@ export default defineCommand({
   args: z.object({ name: z.string().describe('Agent name (directory name)') }),
   handler: async ({ name }) => {
     const agentDir = util.join(env.AIP_HOME, config.dirs.AGENTS, name)
-    const mainFile = util.join(agentDir, config.files.MAIN)
+    const mainFile = util.join(agentDir, config.files.README)
 
     const exists = await util.fileExists(mainFile)
     if (!exists) {

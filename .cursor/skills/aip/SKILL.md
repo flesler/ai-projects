@@ -63,14 +63,14 @@ Add command = add file. No manual registration.
 
 ## No magic strings
 
-**Never** use literal strings for dir/file names (`'projects'`, `'tasks'`, `'hooks'`, `'main.md'`, etc.). Always use `config.dirs.*` and `config.files.*` from `src/util/config.ts`. This is mandatory; PRs introducing new magic strings will be rejected.
+**Never** use literal strings for dir/file names (`'projects'`, `'tasks'`, `'hooks'`, `'README.md'`, etc.). Always use `config.dirs.*` and `config.files.*` from `src/util/config.ts`. This is mandatory; PRs introducing new magic strings will be rejected.
 
 ## Key Modules
 
 | Path | Role |
 |------|------|
 | `src/util/defineCommand.ts` | defineCommand, CommandDef, zod-opts integration |
-| `src/util/config.ts` | dirs (PROJECTS, TASKS, AGENTS, SKILLS, HOOKS), files (MAIN, STATUS, SKILL, AGENTS), hookTypes, languages, targets |
+| `src/util/config.ts` | dirs (PROJECTS, TASKS, AGENTS, SKILLS, HOOKS), files (README, LOG, SKILL), hookTypes, languages, targets |
 | `src/util/env.ts` | TEAM_HOME, ROOT, NODE_ENV (env/config) |
 | `src/util/context.ts` | getProjectFromPwd, getTaskFromPwd, getCurrentContext, getTargetDir |
 | `src/util/projects.ts` | getProjectDir, getTaskDir, createTask, updateTask, ingestTask, etc. |

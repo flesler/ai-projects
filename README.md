@@ -90,14 +90,14 @@ Once AIP_HOME is determined, the structure is:
 
 ```
 $AIP_HOME/projects/{project}/
-├── main.md          # Goals + body (YAML frontmatter + markdown)
+├── README.md        # Goals + body (YAML frontmatter + markdown)
 ├── log.tsv          # Activity log (tab-separated: date, time, type, slug, action, text)
 ├── hooks/           # Automation: pre|post-{create,start,update,complete}
 ├── inputs/          # Intermediate/raw data (e.g. API responses, downloads)
 ├── outputs/         # Deliverables go here (e.g. reports, leads, etc.)
 ├── scripts/         # Automation scripts
 └── tasks/{task}/
-    ├── main.md      # Task definition + body
+    ├── README.md    # Task definition + body
     ├── log.tsv      # Task activity log
     └── ...          # Same substructure
 ```

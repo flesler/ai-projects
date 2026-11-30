@@ -31,7 +31,7 @@ export default defineCommand({
     const { project: projectSlug } = await projects.findTask(taskSlug, project)
     const taskDir = projects.getTaskDir(projectSlug, taskSlug)
     const projectDir = projects.getProjectDir(projectSlug)
-    const mainPath = util.join(taskDir, config.files.MAIN)
+    const mainPath = util.join(taskDir, config.files.README)
 
     // Run pre-update hooks
     const preHookSuccess = await hooks.runHooksForContext(

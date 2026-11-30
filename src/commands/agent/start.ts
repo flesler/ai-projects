@@ -11,7 +11,7 @@ export default defineCommand({
   handler: async ({ name }) => {
     // Look for agent in $AIP_HOME/agents/
     const agentDir = util.join(env.AIP_HOME, config.dirs.AGENTS, name)
-    const mainFile = util.join(agentDir, config.files.MAIN)
+    const mainFile = util.join(agentDir, config.files.README)
     const soulFile = util.join(agentDir, 'SOUL.md')
 
     const exists = await util.fileExists(mainFile)

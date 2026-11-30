@@ -123,7 +123,7 @@ const projects = {
       PROJECT_SUBDIRS.map(dir => util.ensureDir(util.join(projectDir, dir))),
     )
 
-    await writeFrontmatter(util.join(projectDir, config.files.MAIN), frontmatter, body)
+    await writeFrontmatter(util.join(projectDir, config.files.README), frontmatter, body)
     await util.write(util.join(projectDir, config.files.LOG), '')
 
     return projectDir
@@ -143,7 +143,7 @@ const projects = {
       TASK_SUBDIRS.map(dir => util.ensureDir(util.join(taskDir, dir))),
     )
 
-    await writeFrontmatter(util.join(taskDir, config.files.MAIN), frontmatter, body)
+    await writeFrontmatter(util.join(taskDir, config.files.README), frontmatter, body)
     await util.write(util.join(taskDir, config.files.LOG), '')
 
     return taskDir
@@ -157,26 +157,26 @@ const projects = {
     const agentDir = this.getAgentDir(slug)
 
     await util.ensureDir(agentDir)
-    await writeFrontmatter(util.join(agentDir, config.files.MAIN), frontmatter)
+    await writeFrontmatter(util.join(agentDir, config.files.README), frontmatter)
 
     return agentDir
   },
 
   /** Get project metadata */
   async getProject(projectSlug: string): Promise<Partial<ProjectFrontmatter> | null> {
-    const mainPath = util.join(this.getProjectDir(projectSlug), config.files.MAIN)
+    const mainPath = util.join(this.getProjectDir(projectSlug), config.files.README)
     return await readFrontmatter<ProjectFrontmatter>(mainPath)
   },
 
   /** Get task metadata */
   async getTask(projectSlug: string, taskSlug: string): Promise<Partial<TaskFrontmatter> | null> {
-    const mainPath = util.join(this.getTaskDir(projectSlug, taskSlug), config.files.MAIN)
+    const mainPath = util.join(this.getTaskDir(projectSlug, taskSlug), config.files.README)
     return await readFrontmatter<TaskFrontmatter>(mainPath)
   },
 
   /** Get agent metadata */
   async getAgent(agentSlug: string): Promise<Partial<AgentFrontmatter> | null> {
-    const mainPath = util.join(this.getAgentDir(agentSlug), config.files.MAIN)
+    const mainPath = util.join(this.getAgentDir(agentSlug), config.files.README)
     return await readFrontmatter<AgentFrontmatter>(mainPath)
   },
 
@@ -185,7 +185,7 @@ const projects = {
     projectSlug: string,
     updates: Partial<ProjectFrontmatter>,
   ): Promise<Partial<ProjectFrontmatter>> {
-    const mainPath = util.join(this.getProjectDir(projectSlug), config.files.MAIN)
+    const mainPath = util.join(this.getProjectDir(projectSlug), config.files.README)
     return await updateFrontmatter(mainPath, updates)
   },
 
@@ -210,7 +210,7 @@ const projects = {
     taskSlug: string,
     updates: Partial<TaskFrontmatter>,
   ): Promise<Partial<TaskFrontmatter>> {
-    const mainPath = util.join(this.getTaskDir(projectSlug, taskSlug), config.files.MAIN)
+    const mainPath = util.join(this.getTaskDir(projectSlug, taskSlug), config.files.README)
     const current = await readFrontmatter<TaskFrontmatter>(mainPath)
     if (current?.status === TaskStatus.ONGOING && updates.status && updates.status !== current.status) {
       throw new Error('Cannot update ongoing task. Should be done by user or update manually')
@@ -224,8 +224,8 @@ const projects = {
     const projectDir = this.getProjectDir(projectSlug)
 
     const paths = [
-      util.join(projectDir, config.files.MAIN),
-      util.join(taskDir, config.files.MAIN),
+      util.join(projectDir, config.files.README),
+      util.join(taskDir, config.files.README),
       util.join(taskDir, config.files.LOG),
     ]
 
@@ -238,9 +238,9 @@ const projects = {
     const tasks = await this.listTasks(projectSlug)
 
     const paths = [
-      util.join(projectDir, config.files.MAIN),
+      util.join(projectDir, config.files.README),
       util.join(projectDir, config.files.LOG),
-      ...tasks.map(task => util.join(this.getTaskDir(projectSlug, task), config.files.MAIN)),
+      ...tasks.map(task => util.join(this.getTaskDir(projectSlug, task), config.files.README)),
     ]
 
     await util.logFiles(...paths)

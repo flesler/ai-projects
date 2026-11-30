@@ -27,7 +27,7 @@ export default defineCommand({
     }
 
     const projectDir = projects.getProjectDir(projectSlug)
-    const mainPath = util.join(projectDir, config.files.MAIN)
+    const mainPath = util.join(projectDir, config.files.README)
 
     // Run pre-update hooks
     const preHookSuccess = await hooks.runHooks(projectDir, 'pre-update', {

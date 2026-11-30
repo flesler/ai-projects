@@ -4,7 +4,7 @@ import config from '../../util/config.js'
 import defineCommand from '../../util/defineCommand.js'
 
 const aip = Object.keys(pkg.bin)[0]
-const { LOG } = config.files
+const { README, LOG } = config.files
 
 const TEXT = `# Quick Start
 
@@ -64,10 +64,10 @@ ${aip} task current
 ## Structure
 
 $AIP_HOME/projects/slug/
-├── main.md\t# Definition + body
+├── ${README}\t# Definition + body
 ├── ${LOG}\t# Log (auto-appended, has key task updates too)
 └── tasks/task/
-\t├── main.md\t# Task definition + body
+\t├── ${README}\t# Task definition + body
 \t└── ${LOG}\t# Updates
 
 **Log format:** TSV with columns: date, time, entityType, slug, action, text

@@ -6,7 +6,7 @@ import { TaskStatus } from '../../util/projects.js'
 
 const statusList = Object.values(TaskStatus).join('|')
 const { PROJECTS, TASKS, HOOKS, INPUTS, OUTPUTS, SCRIPTS } = config.dirs
-const { MAIN, LOG } = config.files
+const { README, LOG } = config.files
 const aip = Object.keys(pkg.bin)[0]
 
 const TEXT = `# AIP - Project Management Skill
@@ -28,7 +28,7 @@ Streamline creation of new projects and tasks with the correct directory structu
 
 \`\`\`
 $AIP_HOME/${PROJECTS}/{project-slug}/
-├── ${MAIN}\t# Goals + body (YAML frontmatter + markdown content)
+├── ${README}\t# Goals + body (YAML frontmatter + markdown content)
 ├── ${LOG}\t# Chronological log (TSV: date, time, entityType, slug, action, text)
 ├── ${HOOKS}/\t\t# pre|post-{create,start,update,complete}.*
 ├── ${INPUTS}/\t# Intermediate/raw data (e.g. API responses, downloads)
@@ -36,7 +36,7 @@ $AIP_HOME/${PROJECTS}/{project-slug}/
 ├── ${SCRIPTS}/\t# Automation
 └── ${TASKS}/
 \t└── {task-slug}/
-\t\t├── ${MAIN}\t# Task definition + body
+\t\t├── ${README}\t# Task definition + body
 \t\t├── ${LOG}\t# Activity log
 \t\t└── ... (same structure)
 \`\`\`
@@ -64,7 +64,7 @@ Markdown content after frontmatter. See \`aip help quickstart\` for examples of 
 
 ## For Agents
 
-Typical workflow: read \`main.md\` for context, check \`${LOG}\` for history, work, and log progress with \`aip log append\`.
+Typical workflow: read \`${README}\` for context, check \`${LOG}\` for history, work, and log progress with \`aip log append\`.
 `
 
 export default defineCommand({

@@ -1,5 +1,8 @@
 import { z } from 'zod'
+import config from '../../util/config.js'
 import defineCommand from '../../util/defineCommand.js'
+
+const { README, LOG } = config.files
 
 const TEXT = `# AIP Hooks
 
@@ -84,8 +87,8 @@ import { readFileSync } from 'fs'
 import { join } from 'path'
 
 const taskDir = process.env.TASK_DIR!
-const mainPath = join(taskDir, 'main.md')
-const content = readFileSync(mainPath, 'utf-8')
+const readmePath = join(taskDir, '${README}')
+const content = readFileSync(readmePath, 'utf-8')
 
 // Require description
 if (!content.includes('description:')) {
@@ -94,7 +97,7 @@ if (!content.includes('description:')) {
 }
 
 // Require log update
-const logPath = join(taskDir, config.files.LOG)
+const logPath = join(taskDir, '${LOG}')
 if (!existsSync(logPath) || readFileSync(logPath, 'utf-8').length === 0) {
   console.error('❌ log.tsv is empty')
   process.exit(1)

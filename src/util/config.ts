@@ -11,7 +11,7 @@ export default {
     SCRIPTS: 'scripts',
   },
   files: {
-    MAIN: 'main.md',
+    README: 'README.md',
     LOG: 'log.tsv',
     SKILL: 'SKILL.md',
   },
